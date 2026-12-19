@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ORBIT MINER</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080912;color:#fff;font-family:Arial,sans-serif;padding:18px 16px 95px}
+header{display:flex;justify-content:space-between;align-items:center;margin:8px 0 25px}
+.logo{font-size:21px;font-weight:900;letter-spacing:2px}
+.logo span{color:#a16bff}
+.avatar{background:#21183b;border:1px solid #7043bb;border-radius:50%;width:42px;height:42px;display:grid;place-items:center}
+.small{color:#9295ad;font-size:12px}
+h2{font-size:23px;margin:5px 0}
+.card{background:linear-gradient(140deg,#17152c,#101321);border:1px solid #292747;border-radius:20px;padding:19px;margin:15px 0;box-shadow:0 8px 30px #0005}
+.balance{text-align:center;padding:25px 15px;background:radial-gradient(circle at 50% 0%,#422174 0,#19152e 48%,#101321 100%)}
+.coin{font-size:42px;margin:8px}
+.amount{font-size:35px;font-weight:900;letter-spacing:1px}
+.purple{color:#bd8cff}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:#151629;border:1px solid #292747;border-radius:16px;padding:15px}
+.stat strong{display:block;font-size:19px;margin-top:8px}
+.mine-art{height:190px;display:grid;place-items:center;font-size:85px;background:radial-gradient(circle,#38215f,#111323 65%);border-radius:18px;margin:15px 0}
+.progress{height:9px;background:#29283e;border-radius:20px;overflow:hidden;margin:13px 0}
+.progress div{height:100%;width:42%;background:linear-gradient(90deg,#7844ef,#31c8ff);border-radius:20px}
+button{border:0;border-radius:13px;padding:15px;width:100%;font-size:15px;font-weight:bold;color:white;background:linear-gradient(100deg,#7845ed,#3979ff);margin-top:12px}
+button.secondary{background:#24223c;border:1px solid #403765}
+nav{position:fixed;bottom:0;left:0;right:0;background:#10111e;border-top:1px solid #292747;display:flex;justify-content:space-around;padding:12px 3px calc(12px + env(safe-area-inset-bottom));z-index:5}
+nav button{width:auto;background:none;color:#9295ad;padding:7px 8px;margin:0;font-size:11px}
+nav button.active{color:#bd8cff}
+.page{display:none}.page.active{display:block}
+.item{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid #292747}
+.notice{font-size:11px;color:#9295ad;text-align:center;margin-top:18px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">✦ ORBIT <span>MINER</span><div class="small">NEXT GENERATION MINING</div></div>
+ <div class="avatar">👨‍🚀</div>
+</header>
+
+<section class="page active" id="home">
+ <div class="small">WELCOME TO YOUR ORBIT</div>
+ <h2>Mining Dashboard</h2>
+ <div class="card balance">
+  <div class="small">TOTAL ORBIT BALANCE</div>
+  <div class="coin">🪙</div>
+  <div class="amount" id="balance">2,450.00</div>
+  <div class="purple">ORB POINTS</div>
+ </div>
+ <div class="stats">
+  <div class="stat"><div class="small">⚡ MINING SPEED</div><strong>10 ORB/hr</strong></div>
+  <div class="stat"><div class="small">👥 REFERRALS</div><strong>0 Friends</strong></div>
+ </div>
+ <div class="card">
+  <div class="small">YOUR MINING STATUS</div>
+  <h2><span class="purple">●</span> Active Miner</h2>
+  <div class="progress"><div></div></div>
+  <div class="small">Dashboard preview — connect your miner to activate real progress.</div>
+  <button onclick="showPage('mining')">OPEN MINING →</button>
+ </div>
+</section>
+
+<section class="page" id="mining">
+ <div class="small">YOUR PERSONAL MINING STATION</div>
+ <h2>Orbit Mining</h2>
+ <div class="card">
+  <div class="mine-art">🪐</div>
+  <div style="text-align:center">
+   <div class="small">CURRENT MINING SPEED</div>
+   <h2 class="purple">10 ORB / HOUR</h2>
+   <div class="progress"><div></div></div>
+   <div class="small">Mining connection not activated yet</div>
+  </div>
+  <button onclick="alert('Mining backend connection will be activated in the next step.')">⚡ START MINING</button>
+ </div>
+</section>
+
+<section class="page" id="upgrade">
+ <div class="small">POWER UP YOUR STATION</div>
+ <h2>Upgrade Shop</h2>
+ <div class="card">
+  <div class="item"><div>⚡ <b>Turbo Core</b><div class="small">Increase mining power</div></div><b>100 ORB</b></div>
+  <button onclick="alert('Upgrade system will connect to your bot database.')">UNLOCK UPGRADE</button>
+  <div class="item"><div>💎 <b>Quantum Engine</b><div class="small">Advanced mining power</div></div><b>500 ORB</b></div>
+  <button class="secondary" onclick="alert('Coming in the next upgrade.')">COMING SOON</button>
+ </div>
+</section>
+
+<section class="page" id="friends">
+ <div class="small">BUILD YOUR ORBIT COMMUNITY</div>
+ <h2>Invite Friends</h2>
+ <div class="card" style="text-align:center">
+  <div class="mine-art">👨‍🚀</div>
+  <h2>Grow Together</h2>
+  <p class="small">Invite friends and earn game points when they join.</p>
+  <button onclick="invite()">INVITE FRIENDS ↗</button>
+ </div>
+</section>
+
+<section class="page" id="wallet">
+ <div class="small">YOUR ACCOUNT</div>
+ <h2>My Wallet</h2>
+ <div class="card balance">
+  <div class="small">AVAILABLE BALANCE</div>
+  <div class="amount">2,450 ORB</div>
+  <div class="purple">GAME POINTS ONLY</div>
+ </div>
+ <div class="card">
+  <div class="item"><b>Deposit</b><span class="small">Disabled</span></div>
+  <div class="item"><b>Withdraw</b><span class="purple">COMING SOON</span></div>
+  <p class="notice">Planned minimum withdrawal: $20. No cash value or payouts are currently available.</p>
+ </div>
+</section>
+
+<nav>
+ <button class="active" onclick="showPage('home',this)">⌂<br>HOME</button>
+ <button onclick="showPage('mining',this)">⛏<br>MINING</button>
+ <button onclick="showPage('upgrade',this)">⚡<br>UPGRADE</button>
+ <button onclick="showPage('friends',this)">♧<br>FRIENDS</button>
+ <button onclick="showPage('wallet',this)">◈<br>WALLET</button>
+</nav>
+<script>
+const tg=window.Telegram?.WebApp;
+if(tg){tg.ready();tg.expand();}
+function showPage(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+ else document.querySelectorAll('nav button')[['home','mining','upgrade','friends','wallet'].indexOf(id)].classList.add('active');
+}
+function invite(){
+ if(tg?.initDataUnsafe?.user){
+  tg.showAlert('Referral link will be connected to your account in the next step.');
+ }else{
+  alert('Referral link will be connected in the next step.');
+ }
+}
+</script>
+</body>
+</html>
